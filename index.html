@@ -3,73 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RADAR — Aviation Live</title>
+<title>RADAR — Live Aviation</title>
+
+<link rel="stylesheet" href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzoyMGQ5ZjYzMjhhMzJkOWNmNzhiNDU3MmU1ZjY4MmU3Mjo3OmM2ODA6NGExYzEyMzU1NzQ4MTg2MDFiOGFhNjYyZDEyNGI1NjhlMDllNTE3YTQzZmJjNTY2NmMyZmY0MTFiOGEwODYxMTpwOlQ6VA">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080e18;color:#edf5ff;font-family:Arial,sans-serif}
-header{padding:25px 22px;border-bottom:1px solid #1c2b40}
+header{padding:22px;border-bottom:1px solid #203047}
 .logo{font-size:29px;font-weight:900;letter-spacing:5px}
 .logo span{color:#36c9ff}
-.sub{color:#8195ae;font-size:11px;letter-spacing:3px;margin-top:6px}
-main{padding:22px;max-width:900px;margin:auto}
-h2{font-size:23px;margin-top:20px}
-p{color:#94a9c1}
-.status{color:#50dca5;font-size:12px;margin-top:20px}
-.panel{background:#101b2b;border:1px solid #233750;border-radius:17px;padding:18px;margin:17px 0}
-.map{height:250px;border-radius:12px;background-color:#101e30;background-image:linear-gradient(#263a5022 1px,transparent 1px),linear-gradient(90deg,#263a5022 1px,transparent 1px);background-size:30px 30px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.map:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #32caff55;border-radius:50%;box-shadow:0 0 0 45px #32caff0b,0 0 0 90px #32caff08}
-.plane{position:absolute;color:#45d5ff;font-size:24px;z-index:1}
-.p1{top:28%;left:25%}.p2{top:65%;left:70%}.p3{top:40%;left:58%}
-.center{z-index:2;color:#8aa4bd;font-size:11px;letter-spacing:2px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#142237;border-radius:12px;padding:15px}
-.stat strong{font-size:20px;display:block;margin-top:8px}
-.stat small{color:#91a7bf}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0c1523;border-top:1px solid #26364c;display:flex;justify-content:space-around;padding:15px 5px}
+.sub{font-size:10px;color:#8299b5;letter-spacing:3px;margin-top:5px}
+main{max-width:1000px;margin:auto;padding:18px}
+.status{color:#52dca5;font-size:11px;margin:15px 0}
+h2{font-size:19px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+button{background:#14253a;border:1px solid #2b4561;color:white;padding:12px 17px;border-radius:10px;cursor:pointer}
+button.active{background:#087ca9;border-color:#38caff}
+#map{height:65vh;min-height:390px;border-radius:15px;border:1px solid #29425e;z-index:1}
+.info{background:#101b2b;padding:15px;border-radius:12px;margin-top:15px;color:#9cb1c9;font-size:13px;line-height:1.6}
+footer{height:65px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0c1523;border-top:1px solid #26364c;display:flex;justify-content:space-around;padding:15px;z-index:1000}
 nav a{color:#8fa7c1;text-decoration:none;font-size:11px;text-align:center}
 nav a.active{color:#38caff}
-footer{height:65px}
 </style>
 </head>
+
 <body>
 <header>
 <div class="logo">R<span>A</span>DAR</div>
 <div class="sub">AVIATION INTELLIGENCE</div>
 </header>
+
 <main>
-<div class="status">● SYSTEM ONLINE — DEMO MODE</div>
-<h2>Flight overview</h2>
-<p>Explore the world of aviation.</p>
-<div class="panel">
-<div style="display:flex;justify-content:space-between">
-<strong>LIVE RADAR</strong><small style="color:#45d5ff">SIMULATION</small>
+<div class="status">● MAP SYSTEM ONLINE</div>
+<h2>Aircraft tracking</h2>
+
+<div class="controls">
+<button class="active" id="swiss">SWITZERLAND</button>
+<button id="world">WORLD</button>
+<button id="near">NEAR ME</button>
 </div>
-<div class="map">
-<span class="plane p1">✈</span>
-<span class="plane p2">✈</span>
-<span class="plane p3">✈</span>
-<span class="center">RADAR SCAN</span>
-</div>
-<p>Interactive aircraft tracking coming soon.</p>
-</div>
-<h2>Quick overview</h2>
-<div class="grid">
-<div class="stat"><small>Aircraft</small><strong>—</strong></div>
-<div class="stat"><small>Airports</small><strong>—</strong></div>
-<div class="stat"><small>Airlines</small><strong>—</strong></div>
-<div class="stat"><small>Coverage</small><strong>Global</strong></div>
-</div>
-<div class="panel">
-<h2>DISCOVER</h2>
-<p>Discover aircraft, airlines and aviation destinations.</p>
+
+<div id="map"></div>
+
+<div class="info" id="info">
+<strong>RADAR MAP</strong><br>
+Carte interactive prête.<br>
+Les données des avions en direct seront connectées dans la prochaine étape.
 </div>
 <footer></footer>
 </main>
+
 <nav>
 <a class="active" href="#">◉<br>RADAR</a>
-<a href="#discover">✧<br>DISCOVER</a>
-<a href="#search">⌕<br>SEARCH</a>
-<a href="#profile">◯<br>PROFILE</a>
+<a href="#">✧<br>DISCOVER</a>
+<a href="#">⌕<br>SEARCH</a>
+<a href="#">◯<br>PROFILE</a>
 </nav>
+
+<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzoyMGQ5ZjYzMjhhMzJkOWNmNzhiNDU3MmU1ZjY4MmU3Mjo3OjhlNzM6ODdhYjM2YTU2OWJjMjI1MDRjODQwOGI4YWE1YWUzNzRjNGNjNWI0NTZlOGUwMzZmODZkMzAyOGZiMmIwODExOTpwOlQ6VA"></script>
+
+<script>
+const map=L.map('map').setView([46.8,8.2],7);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19,
+attribution:'&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+const swiss=document.getElementById('swiss');
+const world=document.getElementById('world');
+const near=document.getElementById('near');
+const info=document.getElementById('info');
+
+function select(button){
+[swiss,world,near].forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+
+swiss.onclick=()=>{
+map.setView([46.8,8.2],7);
+select(swiss);
+info.innerHTML='<strong>SWITZERLAND</strong><br>Vue aérienne de la Suisse.';
+};
+
+world.onclick=()=>{
+map.setView([20,0],2);
+select(world);
+info.innerHTML='<strong>WORLD</strong><br>Explore la carte mondiale.';
+};
+
+near.onclick=()=>{
+select(near);
+info.innerHTML='Demande de position en cours...';
+
+if(!navigator.geolocation){
+info.innerHTML='La géolocalisation n’est pas disponible.';
+return;
+}
+
+navigator.geolocation.getCurrentPosition(
+position=>{
+const lat=position.coords.latitude;
+const lon=position.coords.longitude;
+map.setView([lat,lon],9);
+info.innerHTML='<strong>NEAR ME</strong><br>Carte centrée sur ta position.';
+},
+()=>{
+info.innerHTML='Position non autorisée ou indisponible.';
+}
+);
+};
+</script>
 </body>
 </html>
