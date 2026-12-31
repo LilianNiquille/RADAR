@@ -1,120 +1,40 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RADAR — Live Aviation</title>
 
-<link rel="stylesheet" href="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.hxx___.YzJlOmVkdXZkOmM6bzoyMGQ5ZjYzMjhhMzJkOWNmNzhiNDU3MmU1ZjY4MmU3Mjo3OmM2ODA6NGExYzEyMzU1NzQ4MTg2MDFiOGFhNjYyZDEyNGI1NjhlMDllNTE3YTQzZmJjNTY2NmMyZmY0MTFiOGEwODYxMTpwOlQ6VA">
+export default {
+  async fetch(request, env) {
+    const headers = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    };
 
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080e18;color:#edf5ff;font-family:Arial,sans-serif}
-header{padding:22px;border-bottom:1px solid #203047}
-.logo{font-size:29px;font-weight:900;letter-spacing:5px}
-.logo span{color:#36c9ff}
-.sub{font-size:10px;color:#8299b5;letter-spacing:3px;margin-top:5px}
-main{max-width:1000px;margin:auto;padding:18px}
-.status{color:#52dca5;font-size:11px;margin:15px 0}
-h2{font-size:19px}
-.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
-button{background:#14253a;border:1px solid #2b4561;color:white;padding:12px 17px;border-radius:10px;cursor:pointer}
-button.active{background:#087ca9;border-color:#38caff}
-#map{height:65vh;min-height:390px;border-radius:15px;border:1px solid #29425e;z-index:1}
-.info{background:#101b2b;padding:15px;border-radius:12px;margin-top:15px;color:#9cb1c9;font-size:13px;line-height:1.6}
-footer{height:65px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0c1523;border-top:1px solid #26364c;display:flex;justify-content:space-around;padding:15px;z-index:1000}
-nav a{color:#8fa7c1;text-decoration:none;font-size:11px;text-align:center}
-nav a.active{color:#38caff}
-</style>
-</head>
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers });
+    }
 
-<body>
-<header>
-<div class="logo">R<span>A</span>DAR</div>
-<div class="sub">AVIATION INTELLIGENCE</div>
-</header>
+    const url =
+      "https://api.flyitalyadsb.com/v2/lat/46.8/lon/8.2/dist/500";
 
-<main>
-<div class="status">● MAP SYSTEM ONLINE</div>
-<h2>Aircraft tracking</h2>
+    try {
+      const response = await fetch(url, {
+        headers: {
+          "X-Api-Key": env.FLYITALY_API_KEY
+        }
+      });
 
-<div class="controls">
-<button class="active" id="swiss">SWITZERLAND</button>
-<button id="world">WORLD</button>
-<button id="near">NEAR ME</button>
-</div>
+      const data = await response.text();
 
-<div id="map"></div>
-
-<div class="info" id="info">
-<strong>RADAR MAP</strong><br>
-Carte interactive prête.<br>
-Les données des avions en direct seront connectées dans la prochaine étape.
-</div>
-<footer></footer>
-</main>
-
-<nav>
-<a class="active" href="#">◉<br>RADAR</a>
-<a href="#">✧<br>DISCOVER</a>
-<a href="#">⌕<br>SEARCH</a>
-<a href="#">◯<br>PROFILE</a>
-</nav>
-
-<script src="https://protect.checkpoint.com/v2/r02/___https://unpkg.com/qjfkqjy@6.c.9dinxydqjfkqjy.ox___.YzJlOmVkdXZkOmM6bzoyMGQ5ZjYzMjhhMzJkOWNmNzhiNDU3MmU1ZjY4MmU3Mjo3OjhlNzM6ODdhYjM2YTU2OWJjMjI1MDRjODQwOGI4YWE1YWUzNzRjNGNjNWI0NTZlOGUwMzZmODZkMzAyOGZiMmIwODExOTpwOlQ6VA"></script>
-
-<script>
-const map=L.map('map').setView([46.8,8.2],7);
-
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-maxZoom:19,
-attribution:'&copy; OpenStreetMap contributors'
-}).addTo(map);
-
-const swiss=document.getElementById('swiss');
-const world=document.getElementById('world');
-const near=document.getElementById('near');
-const info=document.getElementById('info');
-
-function select(button){
-[swiss,world,near].forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-}
-
-swiss.onclick=()=>{
-map.setView([46.8,8.2],7);
-select(swiss);
-info.innerHTML='<strong>SWITZERLAND</strong><br>Vue aérienne de la Suisse.';
+      return new Response(data, {
+        status: response.status,
+        headers: {
+          ...headers,
+          "Content-Type": "application/json"
+        }
+      });
+    } catch (error) {
+      return Response.json(
+        { error: "Impossible de récupérer les avions" },
+        { status: 500, headers }
+      );
+    }
+  }
 };
-
-world.onclick=()=>{
-map.setView([20,0],2);
-select(world);
-info.innerHTML='<strong>WORLD</strong><br>Explore la carte mondiale.';
-};
-
-near.onclick=()=>{
-select(near);
-info.innerHTML='Demande de position en cours...';
-
-if(!navigator.geolocation){
-info.innerHTML='La géolocalisation n’est pas disponible.';
-return;
-}
-
-navigator.geolocation.getCurrentPosition(
-position=>{
-const lat=position.coords.latitude;
-const lon=position.coords.longitude;
-map.setView([lat,lon],9);
-info.innerHTML='<strong>NEAR ME</strong><br>Carte centrée sur ta position.';
-},
-()=>{
-info.innerHTML='Position non autorisée ou indisponible.';
-}
-);
-};
-</script>
-</body>
-</html>
